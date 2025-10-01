@@ -1,5 +1,6 @@
-import { IsString, IsEmail, IsNotEmpty, Length, IsIn, IsOptional, IsUrl } from 'class-validator';
+import { IsString, IsEmail, IsNotEmpty, Length, IsIn, IsOptional, IsUrl, ValidateIf } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 
 export class CreateUserDto {
   @ApiProperty({ description: 'First name of the user', example: 'John' })
@@ -46,7 +47,9 @@ export class CreateUserDto {
   location?: string;
 
   @ApiProperty({ description: 'Profile picture URL', example: 'https://example.com/profile.jpg', required: false })
-  @IsUrl()
   @IsOptional()
+  @ValidateIf((o) => o.profile && o.profile.trim() !== '')
+  @IsUrl({}, { message: 'Profile must be a valid URL when provided' })
+  @Transform(({ value }) => value === '' ? undefined : value)
   profile?: string;
 }
