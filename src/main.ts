@@ -1,23 +1,28 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { HttpExceptionFilter } from './filters/http-exception.filter';
-import { ConfigService } from '@nestjs/config';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-    const config = new DocumentBuilder()
-    .setTitle('User Management API')
-    .setDescription('API documentation for User Management App')
-    .setVersion('1.0')
-    .build();
+  app.enableCors(); // For frontend
+  app.useGlobalPipes(new ValidationPipe({ 
+    whitelist: true,
+    transform: true,
+    transformOptions: {
+      enableImplicitConversion: true,
+    },
+  }));
 
+  const config = new DocumentBuilder()
+    .setTitle('Revision App API')
+    .setDescription('Backend for student revision app')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
-  app.useGlobalFilters(new HttpExceptionFilter());
-  app.enableCors({ origin: '*' }); // For frontend access
-  const configService = app.get(ConfigService);
-  await app.listen(configService.get('PORT') ?? 4000);
+
+  await app.listen(4000);
 }
 bootstrap();
-
