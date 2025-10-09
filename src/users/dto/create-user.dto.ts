@@ -6,23 +6,23 @@ export class CreateUserDto {
   @ApiProperty({ description: 'First name of the user', example: 'John' })
   @IsString()
   @IsNotEmpty()
-  firstName: string;
+  firstName!: string;
 
   @ApiProperty({ description: 'Last name of the user', example: 'Doe' })
   @IsString()
   @IsNotEmpty()
-  lastName: string;
+  lastName!: string;
 
   @ApiProperty({ description: 'Email address', example: 'john.doe@example.com' })
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 
   @ApiProperty({ description: 'Phone number', example: '9876543210', minLength: 10, maxLength: 15 })
   @IsString()
   @IsNotEmpty()
   @Length(10, 15)
-  phone: string;
+  phone!: string;
 
   @ApiProperty({ description: 'Address', example: '123 Main St', required: false })
   @IsString()
@@ -39,7 +39,7 @@ export class CreateUserDto {
   @IsString()
   @IsIn(['male', 'female'])
   @IsNotEmpty()
-  gender: string;
+  gender!: string;
 
   @ApiProperty({ description: 'Location of the user', example: 'New York', required: false })
   @IsString()

@@ -31,13 +31,13 @@ import { Type, Transform } from 'class-transformer';
 
 class QuestionTypesDto {
   @IsBoolean()
-  MCQ: boolean;
+  MCQ!: boolean;
 
   @IsBoolean()
-  SAQ: boolean;
+  SAQ!: boolean;
 
   @IsBoolean()
-  LAQ: boolean;
+  LAQ!: boolean;
 }
 
 class GenerateQuizDto {
@@ -50,30 +50,30 @@ class GenerateQuizDto {
     }
     return value;
   })
-  count: number;
+  count!: number;
 
   @ValidateNested()
   @Type(() => QuestionTypesDto)
-  types: QuestionTypesDto;
+  types!: QuestionTypesDto;
 
   @IsArray()
   @IsString({ each: true })
-  pdfIds: string[];
+  pdfIds!: string[];
 }
 
 class SubmitQuizDto {
   @IsString()
-  attemptId: string;
+  attemptId!: string;
 
   @IsObject()
-  answers: Record<string, string>;
+  answers!: Record<string, string>;
 }
 
 class QuizAttemptDto {
-  id: string;
-  userId: string;
-  score: number;
-  createdAt: string;
+  id!: string;
+  userId!: string;
+  score!: number;
+  createdAt!: string;
 }
 
 @ApiTags('Quiz')

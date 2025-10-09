@@ -4,7 +4,7 @@ import { YoutubeService } from './youtube.service';
 import { ApiTags, ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger';
 
 class YoutubeRecommendDto {
-  pdfIds: string[];
+  pdfIds!: string[];
   lastChatContext?: string; // optional
 }
 

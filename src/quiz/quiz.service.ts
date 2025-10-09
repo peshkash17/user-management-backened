@@ -182,8 +182,9 @@ export class QuizService {
         type: 'MCQ'
       }));
     } catch (error) {
-      console.error('❌ Error generating MCQs:', error.message);
-      if (error.message.includes('context length exceeded')) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('❌ Error generating MCQs:', errorMessage);
+      if (errorMessage.includes('context length exceeded')) {
         throw new Error('Content is too long for processing. Please try with fewer PDFs or shorter documents.');
       }
       throw error;
@@ -235,8 +236,9 @@ export class QuizService {
         type: 'SAQ'
       }));
     } catch (error) {
-      console.error('❌ Error generating SAQs:', error.message);
-      if (error.message.includes('context length exceeded')) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('❌ Error generating SAQs:', errorMessage);
+      if (errorMessage.includes('context length exceeded')) {
         throw new Error('Content is too long for processing. Please try with fewer PDFs or shorter documents.');
       }
       throw error;
@@ -289,8 +291,9 @@ export class QuizService {
         type: 'LAQ'
       }));
     } catch (error) {
-      console.error('❌ Error generating LAQs:', error.message);
-      if (error.message.includes('context length exceeded')) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('❌ Error generating LAQs:', errorMessage);
+      if (errorMessage.includes('context length exceeded')) {
         throw new Error('Content is too long for processing. Please try with fewer PDFs or shorter documents.');
       }
       throw error;

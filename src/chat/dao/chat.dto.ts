@@ -2,7 +2,7 @@ import { IsArray, IsOptional, IsString } from 'class-validator';
 
 export class ChatQueryDto {
   @IsString()
-  message: string;
+  message!: string;
 
   @IsArray()
   @IsString({ each: true })

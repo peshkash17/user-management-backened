@@ -277,7 +277,8 @@ export class PdfService {
           
         } catch (error) {
           lastError = error;
-          console.error(`❌ Attempt ${attempt} failed: ${error.message}`);
+          const errorMessage = error instanceof Error ? error.message : String(error);
+          console.error(`❌ Attempt ${attempt} failed: ${errorMessage}`);
           
           if (attempt < maxRetries) {
             const delay = attempt * 2000; // Progressive delay: 2s, 4s, 6s
@@ -305,7 +306,8 @@ export class PdfService {
           await this.ingest(newPdf.id);
           console.log(`✅ Seeded and ingested: ${pdf.name}`);
         } catch (error) {
-          console.error(`❌ Failed to ingest ${pdf.name}:`, error.message);
+          const errorMessage = error instanceof Error ? error.message : String(error);
+          console.error(`❌ Failed to ingest ${pdf.name}:`, errorMessage);
         }
       }
     }
@@ -469,7 +471,8 @@ async upload(file: Express.Multer.File, userId: string) {
       docs = await this.loadPdfFromUrl(pdf.url, `ingest_${pdfId}`);
       console.log(`✅ Loaded ${docs.length} pages from ${pdf.name}`);
     } catch (error) {
-      console.warn(`⚠️ PDF download failed for ${pdf.name}: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.warn(`⚠️ PDF download failed for ${pdf.name}: ${errorMessage}`);
       
       // Try fallback content
       const fallbackText = this.fallbackContent[pdf.name];
@@ -511,7 +514,8 @@ async upload(file: Express.Multer.File, userId: string) {
         });
         console.log(`✅ Successfully stored embeddings in vector database`);
       } catch (error) {
-        console.error(`❌ Vector storage failed: ${error.message}`);
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error(`❌ Vector storage failed: ${errorMessage}`);
         console.log(`⚠️ Continuing without vector storage - chat may use fallback content`);
       }
     }

@@ -57,9 +57,10 @@ export class TestController {
         user
       };
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
         message: 'Error creating test user',
-        error: error.message
+        error: errorMessage
       };
     }
   }
@@ -75,9 +76,10 @@ export class TestController {
         count: 5
       };
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
         message: 'Error seeding PDFs',
-        error: error.message
+        error: errorMessage
       };
     }
   }
@@ -92,9 +94,10 @@ export class TestController {
         pdfs
       };
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
         message: 'Error retrieving PDFs',
-        error: error.message
+        error: errorMessage
       };
     }
   }
@@ -118,9 +121,10 @@ export class TestController {
       const testUserId = 'test_user_123';
       return await this.chatService.query(body.message, body.pdfIds, null, testUserId);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
         message: 'Error processing chat query',
-        error: error.message
+        error: errorMessage
       };
     }
   }
@@ -130,9 +134,10 @@ export class TestController {
     try {
       return await this.youtubeService.recommend(body.pdfIds);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
         message: 'Error getting YouTube recommendations',
-        error: error.message
+        error: errorMessage
       };
     }
   }

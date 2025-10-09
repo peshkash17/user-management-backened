@@ -45,7 +45,8 @@ export class CustomPDFLoader {
       
       return documents;
     } catch (error) {
-      throw new InternalServerErrorException(`Failed to load PDF: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new InternalServerErrorException(`Failed to load PDF: ${errorMessage}`);
     }
   }
 }

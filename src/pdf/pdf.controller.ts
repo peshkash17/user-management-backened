@@ -4,18 +4,18 @@ import { PdfService } from './pdf.service';
 import { ApiTags, ApiOperation, ApiConsumes, ApiBody, ApiParam, ApiResponse } from '@nestjs/swagger';
 
 class UploadResponseDto {
-  fileName: string;
-  url: string;
+  fileName!: string;
+  url!: string;
 }
 
 class ListResponseDto {
-  id: string;
-  fileName: string;
-  createdAt: string;
+  id!: string;
+  fileName!: string;
+  createdAt!: string;
 }
 
 class IngestDto {
-  pdfId: string;
+  pdfId!: string;
 }
 
 @ApiTags('PDFs')

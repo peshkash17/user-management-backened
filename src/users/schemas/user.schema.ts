@@ -4,35 +4,35 @@ import { Document } from 'mongoose';
 @Schema({ timestamps: true })
 export class User extends Document {
   @Prop({ required: true })
-  firstName: string;
+  firstName!: string;
 
   @Prop({ required: true })
-  lastName: string;
+  lastName!: string;
 
   @Prop({ required: true, unique: true })
-  email: string;
+  email!: string;
 
   @Prop({ required: true })
-  phone: string;
+  phone!: string;
 
   @Prop()
-  address: string;
+  address!: string;
 
   // ✅ Active / Inactive
   @Prop({ required: true, enum: ['active', 'inactive'], default: 'active' })
-  status: string;
+  status!: string;
 
   // ✅ Gender Male / Female
   @Prop({ required: true, enum: ['male', 'female'] })
-  gender: string;
+  gender!: string;
 
   // ✅ Location (free text)
   @Prop()
-  location: string;
+  location!: string;
 
   // ✅ Profile picture URL
   @Prop()
-  profile: string;
+  profile!: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

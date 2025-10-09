@@ -80,7 +80,8 @@ export class ChatService {
         console.log(`📚 Vector search: ${documents.length} total chunks, ${filteredDocs.length} relevant for PDFs: ${pdfIds.join(', ')}`);
         
       } catch (vectorError) {
-        console.log(`⚠️ Vector search failed: ${vectorError.message}, falling back to direct table query`);
+        const errorMessage = vectorError instanceof Error ? vectorError.message : String(vectorError);
+        console.log(`⚠️ Vector search failed: ${errorMessage}, falling back to direct table query`);
         
         // Fallback: Query documents table directly and filter
         try {
@@ -110,7 +111,8 @@ export class ChatService {
           
         } catch (tableError) {
           console.error('❌ Both vector search and direct table query failed:', tableError);
-          throw new Error(`Database access failed: ${tableError.message}`);
+          const errorMessage = tableError instanceof Error ? tableError.message : String(tableError);
+          throw new Error(`Database access failed: ${errorMessage}`);
         }
       }
       
@@ -189,7 +191,8 @@ export class ChatService {
       
     } catch (error) {
       console.error('❌ Chat query error:', error);
-      throw new Error(`Chat query failed: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new Error(`Chat query failed: ${errorMessage}`);
     }
   }
 
@@ -207,7 +210,8 @@ export class ChatService {
       });
     } catch (error) {
       console.error('❌ Chat history error:', error);
-      throw new Error(`Failed to retrieve chat history: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new Error(`Failed to retrieve chat history: ${errorMessage}`);
     }
   }
 
@@ -224,7 +228,8 @@ export class ChatService {
       return chat;
     } catch (error) {
       console.error('❌ Get chat error:', error);
-      throw new Error(`Failed to retrieve chat: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new Error(`Failed to retrieve chat: ${errorMessage}`);
     }
   }
 
@@ -245,7 +250,8 @@ export class ChatService {
       return { message: 'Chat deleted successfully' };
     } catch (error) {
       console.error('❌ Delete chat error:', error);
-      throw new Error(`Failed to delete chat: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new Error(`Failed to delete chat: ${errorMessage}`);
     }
   }
 }
