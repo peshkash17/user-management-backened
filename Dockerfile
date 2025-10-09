@@ -1,24 +1,20 @@
-# Use Node.js LTS version
-FROM node:18-alpine
+FROM node:20
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files
+# Install build dependencies for canvas
+RUN apt-get update && \
+    apt-get install -y python3 make g++ && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY package*.json ./
 COPY prisma ./prisma/
-
-# Install dependencies
 RUN npm ci --only=production
 
-# Copy source code
 COPY . .
 
-# Generate Prisma client and build the application
 RUN npm run build
 
-# Expose port
 EXPOSE 3000
 
-# Start the application
 CMD ["npm", "start"]
