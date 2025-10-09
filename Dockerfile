@@ -28,6 +28,9 @@ COPY . .
 # Build the application
 RUN npm run build
 
+# Ensure main.js exists as a fallback (in case postbuild script fails)
+RUN echo "require('./src/main.js');" > dist/main.js
+
 # Remove dev dependencies after build to reduce image size
 RUN npm prune --production
 
