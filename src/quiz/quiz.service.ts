@@ -58,6 +58,25 @@ export class QuizService {
     pdfIds: string[], 
     userId: string
   ) {
+    // Check remaining quiz generations
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId }
+    });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    if (user.remainingQuizzes <= 0) {
+      throw new Error('You have reached the maximum number of quiz generations. Please try again later.');
+    }
+
+    // Decrement remaining quiz generations
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { remainingQuizzes: user.remainingQuizzes - 1 }
+    });
+
     // Get text from all PDFs
     let text = '';
     for (const id of pdfIds) {

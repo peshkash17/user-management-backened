@@ -313,7 +313,20 @@ export class PdfService {
 
 async upload(file: Express.Multer.File, userId: string) {
   console.log(`📤 Starting upload for file: ${file?.originalname || 'unknown'}`);
-  
+
+  // Check remaining PDF uploads
+  const user = await this.prisma.user.findUnique({
+    where: { id: userId }
+  });
+
+  if (!user) {
+    throw new Error('User not found');
+  }
+
+  if (user.remainingPdfs <= 0) {
+    throw new Error('You have reached the maximum number of PDF uploads. Please try again later.');
+  }
+
   // Validate file exists and has required properties
   if (!file) {
     throw new BadRequestException('No file provided');
@@ -322,6 +335,12 @@ async upload(file: Express.Multer.File, userId: string) {
   if (!file.buffer) {
     throw new BadRequestException('File buffer is missing - ensure file was uploaded correctly');
   }
+
+  // Decrement remaining PDF uploads
+  await this.prisma.user.update({
+    where: { id: userId },
+    data: { remainingPdfs: user.remainingPdfs - 1 }
+  });
   
   if (!file.originalname) {
     throw new BadRequestException('File name is missing');
@@ -480,11 +499,22 @@ async upload(file: Express.Multer.File, userId: string) {
     const embeddings = new OpenAIEmbeddings({ openAIApiKey: process.env.OPENAI_API_KEY });
     console.log(`🔮 Creating embeddings and storing in vector database...`);
     
-    await SupabaseVectorStore.fromDocuments(chunks, embeddings, {
-      client: this.supabase,
-      tableName: 'documents',
-      queryName: 'match_documents',
-    });
+    // Check if vector storage should be bypassed
+    if (process.env.DISABLE_VECTOR_STORAGE === 'true') {
+      console.log(`⚠️ Vector storage disabled - skipping embedding storage`);
+    } else {
+      try {
+        await SupabaseVectorStore.fromDocuments(chunks, embeddings, {
+          client: this.supabase,
+          tableName: 'documents',
+          queryName: 'match_documents',
+        });
+        console.log(`✅ Successfully stored embeddings in vector database`);
+      } catch (error) {
+        console.error(`❌ Vector storage failed: ${error.message}`);
+        console.log(`⚠️ Continuing without vector storage - chat may use fallback content`);
+      }
+    }
     
     await this.prisma.pdf.update({ where: { id: pdfId }, data: { ingested: true } });
     console.log(`✅ Successfully ingested: ${pdf.name}`);

@@ -23,6 +23,24 @@ export class ChatService {
 
   async query(message: string, pdfIds: string[], chatId: string | null, userId: string) {
     try {
+      // Check remaining chat attempts
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId }
+      });
+
+      if (!user) {
+        throw new Error('User not found');
+      }
+
+      if (user.remainingChats <= 0) {
+        throw new Error('You have reached the maximum number of chat attempts. Please try again later.');
+      }
+
+      // Decrement remaining chat attempts
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { remainingChats: user.remainingChats - 1 }
+      });
       // Ensure all PDFs are ingested before querying
       for (const pdfId of pdfIds) {
         await this.pdfService.ingest(pdfId);

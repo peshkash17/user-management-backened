@@ -9,13 +9,17 @@ datasource db {
 }
 
 model User {
-  id           String        @id
-  email        String        @unique
-  createdAt    DateTime      @default(now())
-  chats        Chat[]
-  pdfs         Pdf[]
-  progress     Progress[]
-  quizAttempts QuizAttempt[]
+  id               String        @id
+  email            String        @unique
+  createdAt        DateTime      @default(now())
+  chats            Chat[]
+  pdfs             Pdf[]
+  progress         Progress[]
+  quizAttempts     QuizAttempt[]
+  remainingChats   Int          @default(2)  // Number of chat attempts left
+  remainingQuizzes Int          @default(2)  // Number of quiz generations left
+  remainingPdfs    Int          @default(2)  // Number of PDF uploads left
+  remainingVideos  Int          @default(2)  // Number of video conversions left
 }
 
 model Pdf {

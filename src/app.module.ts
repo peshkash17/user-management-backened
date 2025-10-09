@@ -14,6 +14,7 @@ import { QuizModule } from './quiz/quiz.module';
 import { ProgressModule } from './progress/progress.module';
 import { ChatModule } from './chat/chat.module';
 import { TestModule } from './test/test.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { TestModule } from './test/test.module';
     ChatModule,
     YoutubeModule,
     TestModule,
+    UsersModule,
     PassportModule.register({ defaultStrategy: 'clerk' }),
   ],
   controllers: [AppController],
