@@ -322,7 +322,8 @@ export class QuizService {
         userAnswer: userAnswer || 'Not answered',
         correctAnswer: question.correctAnswer,
         isCorrect,
-        explanation
+        explanation,
+        topic: question.topic
       });
     }
     
@@ -336,6 +337,7 @@ export class QuizService {
       where: { id: attemptId }, 
       data: { 
         answers: answers as any, 
+        results: results as any,
         score: finalScore,
       } 
     });

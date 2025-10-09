@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,37 +9,37 @@ datasource db {
 }
 
 model User {
-  id        String       @id  // Clerk user ID (e.g., 'user_2xxx')
-  email     String       @unique
-  createdAt DateTime     @default(now())
-  pdfs      Pdf[]
+  id           String        @id
+  email        String        @unique
+  createdAt    DateTime      @default(now())
+  chats        Chat[]
+  pdfs         Pdf[]
+  progress     Progress[]
   quizAttempts QuizAttempt[]
-  progress  Progress[]
-  chats     Chat[]
 }
 
 model Pdf {
-  id        String   @id @default(uuid())
+  id        String         @id @default(uuid())
   name      String
-  url       String   // Public URL (seeded) or Supabase storage path
-  userId    String?  // Null for seeded
-  isSeeded  Boolean  @default(false)
-  ingested  Boolean  @default(false)
-  createdAt DateTime @default(now())
-  user      User?    @relation(fields: [userId], references: [id])
+  url       String
+  userId    String?
+  isSeeded  Boolean        @default(false)
+  ingested  Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  user      User?          @relation(fields: [userId], references: [id])
   questions QuizQuestion[]
 }
 
 model QuizQuestion {
-  id            String   @id @default(uuid())
-  type          String   // MCQ, SAQ, LAQ
+  id            String @id @default(uuid())
+  type          String
   question      String
-  options       Json?    // Array for MCQ
+  options       Json?
   correctAnswer String
   explanation   String
-  topic         String   // LLM-tagged
+  topic         String
   pdfId         String
-  pdf           Pdf      @relation(fields: [pdfId], references: [id])
+  pdf           Pdf    @relation(fields: [pdfId], references: [id])
 }
 
 model QuizAttempt {
@@ -49,6 +48,7 @@ model QuizAttempt {
   pdfIds    String[] // Selected PDFs
   questions Json     // Stored Q&A for history
   answers   Json     // User's answers
+  results   Json?    // Detailed evaluation results
   score     Float
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
@@ -58,21 +58,29 @@ model Progress {
   id        String   @id @default(uuid())
   userId    String
   topic     String
-  strength  Float    // 0-100
+  strength  Float
   attempts  Int      @default(0)
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
-  
+
   @@unique([userId, topic])
 }
 
 model Chat {
   id        String   @id @default(uuid())
   userId    String
-  title     String?  // e.g., "Physics Chat"
-  messages  Json[]   // Array of {role, content}
+  title     String?
+  messages  Json[]
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
 }
 
-// Supabase handles vector table separately (langchain creates 'documents')
+model documents {
+  id        String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  content   String
+  metadata  Json                  @default("{}")
+  embedding Unsupported("vector")
+
+  @@index([embedding])
+  @@ignore
+}
